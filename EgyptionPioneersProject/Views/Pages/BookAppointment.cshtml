@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<h2>Book Appointment</h2>
+
+<form method="post" asp-action="BookAppointment">
+    <input type="hidden" name="doctorId" value="@ViewBag.DoctorId" />
+    <input type="hidden" name="date" value="@ViewBag.Date" />
+    <input type="hidden" name="time" value="@ViewBag.Time" />
+
+    <label>Patient ID:</label>
+    <input type="number" name="patientId" required />
+
+    <button type="submit">Book Appointment</button>
+</form>

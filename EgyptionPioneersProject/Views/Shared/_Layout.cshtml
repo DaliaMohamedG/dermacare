@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>DermaCare</title>
+
+
+    <link href="~/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="~/css/sb-admin-2.min.css" rel="stylesheet">
+
+    <style>
+        body, h1, h2, h3, h4, h5, h6, span, p, a {
+            font-family: 'Poppins', sans-serif !important;
+        }
+    </style>
+
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="@Url.Action("Index", "Home")">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-laugh-wink"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">DermaCare</div>
+            </a>
+
+
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Home page -->
+            <li class="nav-item active">
+                <a class="nav-link" href="@Url.Action("Index", "Home")">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+
+
+            <hr class="sidebar-divider">
+
+
+            <div class="sidebar-heading">
+                Main pages
+            </div>
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages">
+                    <i class="fas fa-fw fa-folder"></i>
+                    <span>Pages</span>
+                </a>
+                <div id="collapsePages" class="collapse">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Login Screens:</h6>
+                        <a class="collapse-item" href="@Url.Action("Login", "Pages")">Login</a>
+                        <a class="collapse-item" href="@Url.Action("Register", "Pages")">Register</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Products -->
+            <li class="nav-item">
+                <!-- <a class="nav-link" href="@Url.Action("Products", "Pages")"> -->
+                <a class="nav-link" href="@Url.Action("Index", "Product")">
+
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>Products</span>
+                </a>
+            </li>
+
+            <!-- Diseases -->
+            <li class="nav-item">
+                <a class="nav-link" href="@Url.Action("SkinDiseases", "Pages")">
+                    <i class="fas fa-fw fa-allergies"></i>
+                    <span>Diseases</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="@Url.Action("dailyskinroutine", "Pages")">
+                    <i class="fas fa-fw fa-spa"></i>
+                    <span>Daily Skin Routine</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="@Url.Action("SkinTips", "Pages")">
+                    <i class="fas fa-fw fa-lightbulb"></i>
+                    <span>Skin Care Tips</span>
+                </a>
+            </li>
+
+
+            <hr class="sidebar-divider d-none d-md-block">
+
+        </ul>
+        <!-- End Sidebar -->
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+
+            <!-- ===== Top Bar: Logo (left) + Search + Cart ===== -->
+            <div class="topbar d-flex justify-content-between align-items-center px-5 py-4"
+                 style="background: none; box-shadow: none; height: 90px;">
+
+                <!-- Left Logo -->
+                <!-- Left Logo -->
+                <div class="d-flex align-items-center" style="gap: 10px;">
+                    <a href="@Url.Action("Dashboard", "Pages")" class="d-flex align-items-center text-decoration-none">
+                        <i class="fas fa-spa fa-2x" style="color:#1A8C9E;"></i>
+                        <div>
+                            <h4 class="m-0 font-weight-bold" style="color:#1A8C9E;">DERMACARE</h4>
+                            <p class="m-0" style="color:#7AC943; font-size:14px;">
+                                Refresh Your Natural Beauty
+                            </p>
+                        </div>
+                    </a>
+                </div>
+
+
+
+                <!-- Right Section: Search + Cart -->
+                <div class="d-flex align-items-center" style="gap: 20px;">
+
+                    <!-- Search -->
+                    <form class="d-none d-sm-inline-block form-inline" style="width: 300px;">
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-light border-0 small"
+                                   placeholder="Search..." aria-label="Search">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="button">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Cart Icon -->
+                    <a href="@Url.Action("MyOrders", "Pages")"
+                       class="btn btn-light rounded-circle"
+                       style="width:45px; height:45px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 5px #ccc;">
+                        <i class="fas fa-shopping-cart" style="font-size:18px; color:#1A8C9E;"></i>
+                    </a>
+                    <!-- Appointments Icon -->
+                    <a href="@Url.Action("MyAppointments", "Pages")"
+                       class="btn btn-light position-relative">
+                        <i class="fas fa-calendar-check fa-lg"></i>
+                    </a>
+
+
+
+
+                </div>
+            </div>
+
+
+            <!-- Main Content -->
+            <div id="content">
+
+
+
+                @RenderBody()
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; Your Website 2025</span>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+        <!-- End Content Wrapper -->
+
+    </div>
+    <!-- End Page Wrapper -->
+
+    <a class="scroll-to-top rounded" href="#">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Logout Modal-->
+    <!-- ... stays the same ... -->
+
+    <script src="~/vendor/jquery/jquery.min.js"></script>
+    <script src="~/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="~/js/sb-admin-2.min.js"></script>
+
+
+    <!-- 1️⃣ حدد الهوية للمستخدم -->
+    <script>
+        async function loadChatbaseIdentity() {
+            const res = await fetch("/api/chatbase/token");
+            const token = await res.text();
+            window.chatbase('identify', { token });
+        }
+        loadChatbaseIdentity();
+    </script>
+
+    <!-- 2️⃣ تحميل الـ Chatbase widget -->
+    <script>
+        (function(){
+            if(!window.chatbase || window.chatbase("getState") !== "initialized"){
+                window.chatbase=(...arguments)=>{
+                    if(!window.chatbase.q){window.chatbase.q=[]}
+                    window.chatbase.q.push(arguments)
+                };
+                window.chatbase=new Proxy(window.chatbase,{
+                    get(target,prop){
+                        if(prop==="q"){return target.q}
+                        return (...args)=>target(prop,...args)
+                    }
+                })
+            }
+            const onLoad=function(){
+                const script=document.createElement("script");
+                script.src="https://www.chatbase.co/embed.min.js";
+                script.id="0xZ7rho7IhnpOPOVIKN6N"; // خليه زي ما Chatbase عطاكي
+                script.domain="www.chatbase.co";
+                document.body.appendChild(script)
+            };
+            if(document.readyState==="complete"){onLoad()}
+            else{window.addEventListener("load",onLoad)}
+        })();
+    </script>
+
+
+</body>
+
+</html>
+
+@await RenderSectionAsync("Scripts", required: false)

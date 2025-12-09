@@ -1,0 +1,37 @@
+﻿@model List<EgyptionPioneersProject.Models.Appointment>
+
+<h2>Available Appointments</h2>
+
+@if (!Model.Any())
+{
+    <p>No available appointments at the moment.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Book</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ap in Model)
+            {
+                <tr>
+                    <td>@(ap.Doctor != null ? ap.Doctor.D_Name : "Unknown Doctor")</td>
+                    <td>@ap.A_Date.ToString("yyyy-MM-dd")</td>
+                    <td>@ap.A_Time.ToString(@"hh\:mm")</td>
+                    <td>
+                        <a class="btn btn-primary"
+                           href="@Url.Action("ConfirmBooking", "AppointmentPageController", new { appointmentId = ap.Ap_Id })">
+                            Book
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

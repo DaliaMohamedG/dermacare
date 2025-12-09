@@ -1,0 +1,23 @@
+﻿@model EgyptionPioneersProject.Models.ConfirmBookingViewModel
+
+<div class="container mt-5 text-center">
+    <h2>Booking Confirmation</h2>
+    <p>Thank you! Your appointment has been booked.</p>
+
+    <p style="font-size:20px;">
+        Your booking number: <strong>@Model.BookingNumber</strong>
+    </p>
+
+    <p>
+        Doctor: <strong>@Model.DoctorName</strong><br />
+        Date: <strong>@Model.Date.ToString("yyyy-MM-dd")</strong><br />
+        Time: <strong>@Model.Time.ToString(@"hh\:mm")</strong>
+    </p>
+
+    <p>We are waiting for you at the clinic!</p>
+
+    <a class="btn btn-primary mt-3"
+       href="@Url.Action("AvailableAppointments", "AppointmentPage")">
+        Back to Appointments
+    </a>
+</div>
