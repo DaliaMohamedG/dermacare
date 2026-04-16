@@ -18,13 +18,13 @@ namespace EgyptionPioneersProject.Controllers
         private readonly IProductService _productService;
         private readonly IAppointmentService _appointmentService;
         private readonly AppDbContext _context;
-        public PagesController(IPatientService patientService, AppDbContext context, IOrderService orderService, IProductService productService, IAppointmentService appointmentService )
+        public PagesController(IPatientService patientService, AppDbContext context, IOrderService orderService, IProductService productService, IAppointmentService appointmentService)
         {
             _patientService = patientService;
             _context = context;
             _orderService = orderService;
             _productService = productService;
-            _appointmentService= appointmentService;
+            _appointmentService = appointmentService;
         }
 
         [HttpGet]
@@ -111,7 +111,7 @@ namespace EgyptionPioneersProject.Controllers
         public async Task<IActionResult> PlaceOrder()
         {
             var products = await _productService.GetAllAsync();
-            return View(products); // فحص الفيو متوقع List<Product>
+            return View(products);
         }
 
         [HttpPost]
@@ -123,7 +123,6 @@ namespace EgyptionPioneersProject.Controllers
                 return RedirectToAction("PlaceOrder");
             }
 
-            // جلب الـ Patient ID من الـ Claims
             var patientId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value);
             var patient = await _patientService.GetByIdAsync(patientId);
 
@@ -168,7 +167,6 @@ namespace EgyptionPioneersProject.Controllers
         [HttpGet]
         public async Task<IActionResult> MyOrders()
         {
-            // 1. نجيب الإيميل من الـ Login
             var email = User.Identity.Name;
 
             if (string.IsNullOrEmpty(email))
@@ -176,14 +174,12 @@ namespace EgyptionPioneersProject.Controllers
                 return RedirectToAction("Login");
             }
 
-            // 2. نجيب المريض
             var patient = await _patientService.GetByEmailAsync(email);
             if (patient == null)
             {
                 return RedirectToAction("Login");
             }
 
-            // 3. نجيب الأوردرز بتاعته مع الـ OrderProducts والـ Products
             var orders = await _context.Orders
                 .Where(o => o.P_Id == patient.P_Id)
                 .Include(o => o.OrderProducts)
